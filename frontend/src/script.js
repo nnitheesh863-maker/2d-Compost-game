@@ -677,6 +677,7 @@
   }
 
   function addFloatingText(x, y, text, color = '#FAF4E6', scale = 1) {
+    if (state.floatingTexts.length > 18) state.floatingTexts.shift();
     state.floatingTexts.push({ x, y, text, color, scale, life: 1.05, maxLife: 1.05 });
   }
 
@@ -1249,6 +1250,7 @@
 
     const cx = bin.x + bin.w * 0.5;
     const cy = bin.y + 18;
+    if (state.ripples.length > 12) state.ripples.shift();
     state.ripples.push({
       x: cx,
       y: cy,
