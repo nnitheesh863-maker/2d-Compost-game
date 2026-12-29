@@ -440,6 +440,7 @@
       return;
     }
     clearInterval(loaderTimer);
+    state.isLoading = true;
     ui.loaderTag.textContent = tag;
     ui.loaderTitle.textContent = title;
     ui.loaderSub.textContent = subtitle;
@@ -462,6 +463,7 @@
         if (onComplete) onComplete();
         setTimeout(() => {
           ui.loadingScreen.classList.add('fade-out');
+          state.isLoading = false;
         }, 120);
       }
     }, 30);
@@ -2556,6 +2558,7 @@
 
   // Keyboard shortcuts: Escape / P to pause, 1 / 2 / 3 to quick-sort topmost/dragged item
   window.addEventListener('keydown', (e) => {
+    if (state.isLoading) return;
     if (e.key === 'Escape' || e.key.toLowerCase() === 'p') {
       if (state.mode === 'playing') {
         state.mode = 'paused';
