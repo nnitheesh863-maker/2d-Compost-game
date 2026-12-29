@@ -1519,4 +1519,7 @@ html, body {
   .menu-card, .modal-card { padding: 20px 16px; border-radius: 22px; }
   .icon-btn { width: 35px; height: 35px; font-size: 0.95rem; }
   .hud-label { font-size: 0.56rem; }
+  .collection-bar { bottom: 32px; gap: 6px; padding: 4px 9px; }
+  .cn-track { width: 48px; }
+  .stage-banner { padding: 12px 20px; width: calc(100vw - 36px); }
 }
