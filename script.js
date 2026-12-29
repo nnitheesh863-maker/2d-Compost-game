@@ -639,6 +639,7 @@
 
   // ---- Particle & Floating Text FX ----
   function spawnParticles(x, y, count, colors, speed = 150, gravity = 280, leafShape = false) {
+    if (state.particles.length > 160) state.particles.splice(0, state.particles.length - 160);
     for (let i = 0; i < count; i++) {
       const a = rand(0, Math.PI * 2);
       const s = rand(speed * 0.35, speed);
