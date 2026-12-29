@@ -1,0 +1,19 @@
+{
+  "name": "compost-master",
+  "version": "1.0.0",
+  "description": "G0494 - Compost Master: A 5-level 2.5D nature adventure game built with HTML5 Canvas, CSS3 3D transforms, Vanilla JavaScript, and Web Audio API.",
+  "private": true,
+  "scripts": {
+    "check": "node --check frontend/src/script.js",
+    "test": "node tests/smoke.test.js"
+  },
+  "keywords": [
+    "html5-canvas",
+    "game",
+    "compost",
+    "educational",
+    "nature",
+    "vanilla-js"
+  ],
+  "license": "MIT"
+}
