@@ -246,7 +246,17 @@
     try {
       const raw = localStorage.getItem(SAVE_KEY);
       if (!raw) return defaultSave();
-      return { ...defaultSave(), ...JSON.parse(raw) };
+      const parsed = JSON.parse(raw);
+      const base = defaultSave();
+      return {
+        ...base,
+        ...parsed,
+        bestScores: parsed && typeof parsed.bestScores === 'object' && !Array.isArray(parsed.bestScores)
+          ? parsed.bestScores : {},
+        stars: parsed && typeof parsed.stars === 'object' && !Array.isArray(parsed.stars)
+          ? parsed.stars : {},
+        leaderboard: Array.isArray(parsed && parsed.leaderboard) ? parsed.leaderboard : [],
+      };
     } catch {
       return defaultSave();
     }
