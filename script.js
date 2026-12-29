@@ -366,8 +366,13 @@
     tempFill: document.getElementById('tempFill'),
     tempVal: document.getElementById('tempVal'),
     legendBar: document.getElementById('legendBar'),
+    stageStepper: document.getElementById('stageStepper'),
+    stageBanner: document.getElementById('stageBanner'),
+    bannerTag: document.getElementById('bannerTag'),
+    bannerTitle: document.getElementById('bannerTitle'),
+    bannerSub: document.getElementById('bannerSub'),
     eduToast: document.getElementById('eduToast'),
-    toastIcon: document.getElementById('toastIcon'),
+    toastSvg: document.getElementById('toastSvg'),
     toastTitle: document.getElementById('toastTitle'),
     toastMsg: document.getElementById('toastMsg'),
     mainMenu: document.getElementById('mainMenu'),
@@ -379,7 +384,7 @@
     settingsModal: document.getElementById('settingsModal'),
     pauseMenu: document.getElementById('pauseMenu'),
     victoryScreen: document.getElementById('victoryScreen'),
-    victoryTrophy: document.getElementById('victoryTrophy'),
+    victoryTrophySvg: document.getElementById('victoryTrophySvg'),
     victoryStars: document.getElementById('victoryStars'),
     victoryTitle: document.getElementById('victoryTitle'),
     victorySubtitle: document.getElementById('victorySubtitle'),
@@ -589,13 +594,49 @@
     state.floatingTexts.push({ x, y, text, color, scale, life: 1.05, maxLife: 1.05 });
   }
 
+  function setSvgUse(svgEl, iconId) {
+    if (!svgEl) return;
+    const use = svgEl.querySelector('use');
+    if (use) use.setAttribute('href', `#${iconId}`);
+  }
+
   function showToast(icon, title, msg, variant = 'good', duration = 3.1) {
-    ui.toastIcon.textContent = icon;
+    const iconId =
+      variant === 'warn' ? 'ico-flame' :
+      variant === 'bonus' ? 'ico-star' :
+      icon === '⚙️' ? 'ico-gear' : 'ico-leaf';
+    setSvgUse(ui.toastSvg, iconId);
     ui.toastTitle.textContent = title;
     ui.toastMsg.textContent = msg;
     ui.eduToast.className = `edu-toast${variant === 'warn' ? ' warn' : variant === 'bonus' ? ' bonus' : ''}`;
     ui.eduToast.classList.remove('hidden');
     state.toastTimer = duration;
+  }
+
+  function showStageBanner(lv) {
+    if (!ui.stageBanner) return;
+    ui.bannerTag.textContent = `LEVEL ${lv.id} OF ${LEVELS.length} · ${lv.difficulty.toUpperCase()}`;
+    ui.bannerTitle.textContent = lv.name;
+    ui.bannerSub.textContent = lv.objective;
+    ui.stageBanner.classList.remove('hidden');
+    void ui.stageBanner.offsetWidth; // restart CSS animation
+    ui.stageBanner.style.animation = 'none';
+    void ui.stageBanner.offsetWidth;
+    ui.stageBanner.style.animation = '';
+    clearTimeout(showStageBanner._t);
+    showStageBanner._t = setTimeout(() => {
+      ui.stageBanner.classList.add('hidden');
+    }, 2250);
+  }
+
+  function renderStageStepper() {
+    if (!ui.stageStepper) return;
+    ui.stageStepper.innerHTML = LEVELS.map((lv) => {
+      const active = lv.id === state.level.id;
+      const done = lv.id < state.level.id || (saveData.stars[lv.id] || 0) > 0;
+      const cls = `step-node${active ? ' active' : done ? ' done' : ''}`;
+      return `<span class="${cls}" title="Level ${lv.id}: ${lv.name}">${lv.id}</span>`;
+    }).join('');
   }
 
   // ---- Spawning Organic Materials ----
@@ -696,15 +737,10 @@
     ui.hud.classList.remove('hidden');
     ui.ecoGauges.classList.toggle('hidden', !state.level.tumbler);
     ui.legendBar.classList.toggle('hidden', !saveData.showLegend);
+    renderStageStepper();
+    lastHudKey = '';
     updateHUD();
-
-    showToast(
-      state.level.id === 1 ? '🌱' : '⚙️',
-      `Level ${state.level.id}: ${state.level.name}`,
-      state.level.objective,
-      'good',
-      3.3
-    );
+    showStageBanner(state.level);
   }
 
   function hideAllOverlays() {
@@ -719,9 +755,17 @@
     ].forEach((el) => el.classList.add('hidden'));
   }
 
+  let lastHudKey = '';
   function updateHUD() {
     const lv = state.level;
-    ui.hudLevelTag.textContent = `LEVEL ${lv.id}`;
+    const secsLeft = lv.timeLimit > 0 ? Math.ceil(state.timeLeft) : -1;
+    const mRound = Math.round(state.moisture);
+    const tRound = Math.round(state.temperature);
+    const key = `${lv.id}|${state.score}|${state.combo}|${secsLeft}|${state.mistakes}|${mRound}|${tRound}`;
+    if (key === lastHudKey) return;
+    lastHudKey = key;
+
+    ui.hudLevelTag.textContent = `LEVEL ${lv.id} / ${LEVELS.length}`;
     ui.hudLevelName.textContent = lv.name;
     ui.hudScore.textContent = `${state.score} / ${lv.targetScore}`;
     ui.hudObjective.textContent = lv.objective;
@@ -738,9 +782,8 @@
     }
 
     if (lv.timeLimit > 0) {
-      const s = Math.ceil(state.timeLeft);
-      const mins = Math.floor(s / 60);
-      const secs = s % 60;
+      const mins = Math.floor(secsLeft / 60);
+      const secs = secsLeft % 60;
       ui.hudTimer.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
       ui.timerPill.classList.toggle('urgent', state.timeLeft <= 15);
     } else {
@@ -754,10 +797,10 @@
 
     if (lv.tumbler) {
       ui.moistureFill.style.width = `${clamp(state.moisture, 5, 100)}%`;
-      ui.moistureVal.textContent = `${Math.round(state.moisture)}%`;
+      ui.moistureVal.textContent = `${mRound}%`;
       const tempPct = clamp(((state.temperature - 20) / 60) * 100, 5, 100);
       ui.tempFill.style.width = `${tempPct}%`;
-      ui.tempVal.textContent = `${Math.round(state.temperature)}°C`;
+      ui.tempVal.textContent = `${tRound}°C`;
     }
   }
 
@@ -766,6 +809,15 @@
     const starsTotal = Object.values(saveData.stars).reduce((a, b) => a + b, 0);
     ui.menuBestScore.textContent = bestTotal;
     ui.menuTotalStars.textContent = `${starsTotal} / ${LEVELS.length * 3}`;
+  }
+
+  function svgStars(count, cls = '') {
+    let html = '';
+    for (let s = 0; s < 3; s++) {
+      const dim = s >= count ? ` ${cls || 'star-dim'}` : '';
+      html += `<svg class="svg-ico${dim}" aria-hidden="true"><use href="#ico-star"/></svg>`;
+    }
+    return html;
   }
 
   function renderLevelSelect() {
@@ -786,7 +838,11 @@
         <div class="lc-title">${lv.name}</div>
         <div class="lc-desc">${lv.desc}</div>
         <div class="lc-meta">
-          <span>${unlocked ? '⭐'.repeat(stars) + '☆'.repeat(3 - stars) : '🔒 Locked'}</span>
+          <span class="lc-stars">${
+            unlocked
+              ? svgStars(stars, 'lc-star-dim')
+              : '<svg class="svg-ico sm" aria-hidden="true"><use href="#ico-lock"/></svg> Locked'
+          }</span>
           <span>${best ? `Best: ${best}` : `Goal: ${lv.targetScore}`}</span>
         </div>
       `;
@@ -824,12 +880,12 @@
     refreshMenuStats();
 
     const isFinal = lv.id === LEVELS.length;
-    ui.victoryTrophy.textContent = isFinal ? '👑' : '🏆';
+    setSvgUse(ui.victoryTrophySvg, isFinal ? 'ico-crown' : 'ico-trophy');
     ui.victoryTitle.textContent = isFinal ? 'Compost Guardian Crowned!' : `${lv.name} Complete!`;
     ui.victorySubtitle.textContent = isFinal
       ? 'You mastered every compost machine and restored the entire garden!'
       : 'Your rich organic soil brought new blooms to life!';
-    ui.victoryStars.textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+    ui.victoryStars.innerHTML = svgStars(stars);
     ui.vicScore.textContent = finalScore;
     ui.vicAccuracy.textContent = `${accuracy}%`;
     ui.vicSorted.textContent = state.sortedCount;
@@ -880,6 +936,25 @@
     const p = getPointerPos(e);
     state.pointerX = p.x;
     state.pointerY = p.y;
+
+    // Interactive Compost Tumbler click/tap boost (Levels 3–5)
+    if (state.level.tumbler) {
+      const tx = state.width * 0.87;
+      const ty = state.height * 0.56;
+      if (Math.hypot(p.x - tx, p.y - ty) <= 44 && (state.tumblerBoostCd || 0) <= 0) {
+        state.tumblerBoostCd = 1.6;
+        state.tumblerAngle += 2.2;
+        state.moisture = lerp(state.moisture, 55, 0.25);
+        state.temperature = lerp(state.temperature, 54, 0.25);
+        state.score += 15;
+        spawnParticles(tx, ty - 16, 12, [PALETTE.gold, PALETTE.creamSoft, PALETTE.leafBright], 130, 120, false);
+        addFloatingText(tx, ty - 38, '+15 Spin!', PALETTE.gold, 0.95);
+        audio.bonus();
+        updateHUD();
+        if (state.score >= state.level.targetScore) triggerVictory();
+        return;
+      }
+    }
 
     // Pick topmost item under pointer
     for (let i = state.items.length - 1; i >= 0; i--) {
@@ -1165,6 +1240,7 @@
     if (lv.conveyor) state.beltOffset = (state.beltOffset + 62 * dt) % 42;
     if (lv.tumbler) {
       state.tumblerAngle += dt * 1.15;
+      state.tumblerBoostCd = Math.max(0, (state.tumblerBoostCd || 0) - dt);
       // Gentle natural drift so gauges stay lively
       state.moisture = clamp(state.moisture - dt * 0.35, 20, 90);
       state.temperature = clamp(state.temperature + Math.sin(state.time * 0.5) * dt * 0.4, 25, 72);
@@ -1802,7 +1878,7 @@
         c.beginPath(); c.ellipse(0, -r * 0.45, r * 0.52, r * 0.25, 0, 0, Math.PI * 2); c.fill(); c.stroke();
         c.beginPath(); c.ellipse(0, r * 0.42, r * 0.48, r * 0.22, 0, 0, Math.PI * 2); c.fill(); c.stroke();
         c.fillStyle = '#F6EBC9';
-        c.beginPath(); c.roundRect(-r * 0.16, -r * 0.34, r * 0.32, r * 0.68, 6); c.fill(); c.stroke();
+        roundRectPath(c, -r * 0.16, -r * 0.34, r * 0.32, r * 0.68, 6); c.fill(); c.stroke();
         c.fillStyle = '#4A2B18';
         c.beginPath(); c.arc(-4, 0, 2.2, 0, Math.PI * 2); c.arc(4, 2, 2.2, 0, Math.PI * 2); c.fill();
         c.fillStyle = PALETTE.leaf;
@@ -2101,6 +2177,39 @@
     });
   }
 
+  function drawDragGuide() {
+    const it = state.draggedItem;
+    if (!it || state.mode !== 'playing') return;
+    const targetBin = state.bins.find(
+      (b) => !b.blocked && (it.category === 'any' || b.category === it.category)
+    );
+    if (!targetBin) return;
+
+    const sx = it.x;
+    const sy = it.y;
+    const tx = targetBin.x + targetBin.w * 0.5;
+    const ty = targetBin.y + 12;
+    const cx = (sx + tx) * 0.5;
+    const cy = Math.min(sy, ty) - 48;
+
+    ctx.save();
+    ctx.setLineDash([8, 8]);
+    ctx.lineDashOffset = -state.time * 42;
+    ctx.strokeStyle = CATEGORY_META[targetBin.category].bright;
+    ctx.globalAlpha = 0.72;
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.quadraticCurveTo(cx, cy, tx, ty);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = CATEGORY_META[targetBin.category].bright;
+    ctx.beginPath();
+    ctx.arc(tx, ty, 6 + Math.sin(state.time * 8) * 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
   function render() {
     ctx.save();
     if (state.shake > 0.2) {
@@ -2110,10 +2219,8 @@
     drawCoco();
     if (state.mode !== 'menu') {
       drawBins();
+      drawDragGuide();
       drawItems();
-    } else {
-      // Decorative showcase bins softly visible on main menu
-      drawBins();
     }
     drawForeground();
     ctx.restore();
@@ -2135,8 +2242,13 @@
     ui.volumeSlider.value = Math.round(saveData.volume * 100);
     ui.volumeVal.textContent = `${Math.round(saveData.volume * 100)}%`;
     ui.legendToggle.checked = saveData.showLegend;
-    ui.btnMuteHud.textContent = saveData.soundOn ? '🔊' : '🔇';
-    ui.btnMuteMenu.textContent = saveData.soundOn ? '🔊 Sound On' : '🔇 Sound Off';
+    const ico = saveData.soundOn ? '#ico-sound' : '#ico-mute';
+    const hudUse = ui.btnMuteHud.querySelector('use');
+    if (hudUse) hudUse.setAttribute('href', ico);
+    const menuUse = ui.btnMuteMenu.querySelector('use');
+    if (menuUse) menuUse.setAttribute('href', ico);
+    const menuSpan = ui.btnMuteMenu.querySelector('span');
+    if (menuSpan) menuSpan.textContent = saveData.soundOn ? 'Sound On' : 'Sound Off';
     audio.updateGain();
   }
 
@@ -2266,7 +2378,7 @@
     showToast('🌱', 'Progress Reset', 'Starting fresh from Level 1!', 'good', 2.4);
   });
 
-  // Keyboard shortcut: Escape / P to pause
+  // Keyboard shortcuts: Escape / P to pause, 1 / 2 / 3 to quick-sort topmost/dragged item
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' || e.key.toLowerCase() === 'p') {
       if (state.mode === 'playing') {
@@ -2275,6 +2387,26 @@
       } else if (state.mode === 'paused' && !ui.pauseMenu.classList.contains('hidden')) {
         ui.pauseMenu.classList.add('hidden');
         state.mode = 'playing';
+      }
+      return;
+    }
+
+    if (state.mode === 'playing' && ['1', '2', '3'].includes(e.key)) {
+      const targetBin = state.bins[Number(e.key) - 1];
+      const it = state.draggedItem || state.items[state.items.length - 1];
+      if (!targetBin || !it) return;
+      if (targetBin.blocked) {
+        audio.wrong();
+        targetBin.warn = 1;
+        return;
+      }
+      state.draggedItem = null;
+      it.dragging = false;
+      canvas.classList.remove('dragging');
+      if (it.category === 'any' || it.category === targetBin.category) {
+        handleCorrectSort(it, targetBin);
+      } else {
+        handleWrongSort(it, targetBin);
       }
     }
   });
