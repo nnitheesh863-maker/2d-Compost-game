@@ -10,6 +10,90 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Reusable Crisp Gaming SVG Icon Sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="ico-leaf" viewBox="0 0 24 24">
+        <path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z" fill="#78B957" stroke="#174C36" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M5 19l9-9" stroke="#F1E6CC" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="ico-star" viewBox="0 0 24 24">
+        <path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5z" fill="#F2C66D" stroke="#6E4112" stroke-width="1.8" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ico-flame" viewBox="0 0 24 24">
+        <path d="M12 2c2 3.2 6 6.2 6 11a6 6 0 1 1-12 0c0-2.6 1.3-4.9 2.8-6.4.2 1.6 1 2.7 2.2 3.1C10.5 7 11 4.4 12 2z" fill="#E58B52" stroke="#6E280D" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M12 12c1.2 1.4 2.4 2.4 2.4 4.1a2.4 2.4 0 1 1-4.8 0c0-1.5 1.1-2.8 2.4-4.1z" fill="#FDE08D"/>
+      </symbol>
+      <symbol id="ico-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="#FAF4E6" stroke="#8C5738" stroke-width="2.2"/>
+        <path d="M12 7v5l3.5 2.2" stroke="#174C36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </symbol>
+      <symbol id="ico-heart" viewBox="0 0 24 24">
+        <path d="M12 20.5s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.5-7.5 10.2-7.5 10.2z" fill="#E58B52" stroke="#6E280D" stroke-width="1.8" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ico-trophy" viewBox="0 0 24 24">
+        <path d="M7 4h10v6a5 5 0 0 1-10 0V4z" fill="#F2C66D" stroke="#6E4112" stroke-width="1.8"/>
+        <path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3M12 15v4M8 20h8" stroke="#6E4112" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      </symbol>
+      <symbol id="ico-drop" viewBox="0 0 24 24">
+        <path d="M12 3c3.5 5 6.5 8.5 6.5 12a6.5 6.5 0 1 1-13 0C5.5 11.5 8.5 8 12 3z" fill="#4DB4D7" stroke="#194B63" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" stroke="#DFF6FF" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+      </symbol>
+      <symbol id="ico-temp" viewBox="0 0 24 24">
+        <path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z" fill="#FAF4E6" stroke="#6E280D" stroke-width="1.8"/>
+        <circle cx="12" cy="17" r="2.2" fill="#E58B52"/>
+        <path d="M12 9v6.5" stroke="#E58B52" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="ico-play" viewBox="0 0 24 24">
+        <path d="M7 4.8l12 7.2-12 7.2V4.8z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ico-pause" viewBox="0 0 24 24">
+        <rect x="6" y="5" width="4.2" height="14" rx="1.4" fill="currentColor"/>
+        <rect x="13.8" y="5" width="4.2" height="14" rx="1.4" fill="currentColor"/>
+      </symbol>
+      <symbol id="ico-sound" viewBox="0 0 24 24">
+        <path d="M4 9.5h4l5-4.5v14l-5-4.5H4v-5z" fill="currentColor"/>
+        <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </symbol>
+      <symbol id="ico-mute" viewBox="0 0 24 24">
+        <path d="M4 9.5h4l5-4.5v14l-5-4.5H4v-5z" fill="currentColor"/>
+        <path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="ico-map" viewBox="0 0 24 24">
+        <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z" fill="#FAF4E6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.6"/>
+      </symbol>
+      <symbol id="ico-book" viewBox="0 0 24 24">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5v-13zM20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5a2.5 2.5 0 0 0 2.5-2.5v-13z" fill="#FAF4E6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ico-gear" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="ico-help" viewBox="0 0 24 24">
+        <path d="M9.2 9a3 3 0 1 1 5.2 2c-.9.9-2.4 1.5-2.4 3.2" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+        <circle cx="12" cy="18" r="1.4" fill="currentColor"/>
+      </symbol>
+      <symbol id="ico-home" viewBox="0 0 24 24">
+        <path d="M3.5 11.2L12 4l8.5 7.2V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1v-8.8z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ico-restart" viewBox="0 0 24 24">
+        <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L20 9.5M20 4.5v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ico-lock" viewBox="0 0 24 24">
+        <rect x="5" y="11" width="14" height="10" rx="2.5" fill="#C9B290" stroke="#54321E" stroke-width="1.8"/>
+        <path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#54321E" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="ico-crown" viewBox="0 0 24 24">
+        <path d="M3 17L5 7l5 4 2-5 2 5 5-4 2 10H3z" fill="#F2C66D" stroke="#6E4112" stroke-width="1.8" stroke-linejoin="round"/>
+        <rect x="3" y="17" width="18" height="3.2" rx="1.2" fill="#E58B52" stroke="#6E4112" stroke-width="1.6"/>
+      </symbol>
+      <symbol id="ico-close" viewBox="0 0 24 24">
+        <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <div id="app" class="app-shell">
     <!-- Full-bleed live HTML5 Canvas world (2.5D layered garden) -->
     <canvas id="gameCanvas" aria-label="Compost Master Game Canvas"></canvas>
@@ -18,15 +102,15 @@
     <header id="hud" class="hud hidden" aria-live="polite">
       <div class="hud-left">
         <div class="wood-pill level-badge">
-          <span class="badge-icon" aria-hidden="true">🌿</span>
+          <svg class="svg-ico lg" aria-hidden="true"><use href="#ico-leaf"/></svg>
           <div>
-            <div class="hud-label" id="hudLevelTag">LEVEL 1</div>
+            <div class="hud-label" id="hudLevelTag">LEVEL 1 / 5</div>
             <div class="hud-value" id="hudLevelName">Garden Awakening</div>
           </div>
         </div>
 
         <div class="wood-pill stat-pill">
-          <span class="stat-icon" aria-hidden="true">⭐</span>
+          <svg class="svg-ico" aria-hidden="true"><use href="#ico-star"/></svg>
           <div>
             <div class="hud-label">SCORE</div>
             <div class="hud-value" id="hudScore">0 / 500</div>
@@ -34,7 +118,7 @@
         </div>
 
         <div class="wood-pill stat-pill combo-pill hidden" id="comboPill">
-          <span class="stat-icon" aria-hidden="true">🔥</span>
+          <svg class="svg-ico" aria-hidden="true"><use href="#ico-flame"/></svg>
           <div>
             <div class="hud-label">COMBO</div>
             <div class="hud-value" id="hudCombo">x2</div>
@@ -43,6 +127,9 @@
       </div>
 
       <div class="hud-center">
+        <!-- 5-Level Visual Stepper -->
+        <div class="stage-stepper" id="stageStepper" aria-label="Level progress"></div>
+
         <div class="progress-wrap">
           <div class="progress-meta">
             <span id="hudObjective">Sort organic materials into the right bins</span>
@@ -50,19 +137,18 @@
           </div>
           <div class="progress-track">
             <div class="progress-fill" id="hudProgressFill"></div>
-            <span class="progress-sparkle" id="hudProgressSparkle"></span>
           </div>
         </div>
 
         <!-- Compost Ecosystem Gauges (Active from Level 3+) -->
         <div class="eco-gauges hidden" id="ecoGauges">
-          <div class="eco-gauge" title="Compost Moisture">
-            <span class="gauge-icon">💧</span>
+          <div class="eco-gauge" title="Compost Moisture — Click the tumbler to spin & boost!">
+            <svg class="svg-ico sm"><use href="#ico-drop"/></svg>
             <div class="gauge-bar"><div class="gauge-fill moisture" id="moistureFill"></div></div>
             <span class="gauge-val" id="moistureVal">55%</span>
           </div>
-          <div class="eco-gauge" title="Compost Temperature">
-            <span class="gauge-icon">🌡️</span>
+          <div class="eco-gauge" title="Compost Temperature — Ideal zone is 42–65°C">
+            <svg class="svg-ico sm"><use href="#ico-temp"/></svg>
             <div class="gauge-bar"><div class="gauge-fill temp" id="tempFill"></div></div>
             <span class="gauge-val" id="tempVal">52°C</span>
           </div>
@@ -71,50 +157,65 @@
 
       <div class="hud-right">
         <div class="wood-pill stat-pill timer-pill" id="timerPill">
-          <span class="stat-icon" aria-hidden="true">⏳</span>
+          <svg class="svg-ico" aria-hidden="true"><use href="#ico-clock"/></svg>
           <div>
-            <div class="hud-label" id="hudTimerLabel">TIME</div>
+            <div class="hud-label">TIME</div>
             <div class="hud-value" id="hudTimer">∞</div>
           </div>
         </div>
 
         <div class="wood-pill stat-pill lives-pill" id="mistakesPill">
-          <span class="stat-icon" aria-hidden="true">🍃</span>
+          <svg class="svg-ico" aria-hidden="true"><use href="#ico-heart"/></svg>
           <div>
             <div class="hud-label">MISTAKES</div>
             <div class="hud-value" id="hudMistakes">0</div>
           </div>
         </div>
 
-        <button class="icon-btn" id="btnHint" title="Show composting guide" aria-label="Show composting guide">?</button>
-        <button class="icon-btn" id="btnMuteHud" title="Toggle sound" aria-label="Toggle sound">🔊</button>
-        <button class="icon-btn" id="btnPause" title="Pause game" aria-label="Pause game">⏸</button>
+        <button class="icon-btn" id="btnHint" title="Composting guide" aria-label="Composting guide">
+          <svg class="svg-ico sm"><use href="#ico-help"/></svg>
+        </button>
+        <button class="icon-btn" id="btnMuteHud" title="Toggle sound" aria-label="Toggle sound">
+          <svg class="svg-ico sm"><use href="#ico-sound"/></svg>
+        </button>
+        <button class="icon-btn" id="btnPause" title="Pause game (P / Esc)" aria-label="Pause game">
+          <svg class="svg-ico sm"><use href="#ico-pause"/></svg>
+        </button>
       </div>
     </header>
 
+    <!-- Animated Stage Intro Banner -->
+    <div id="stageBanner" class="stage-banner hidden" aria-hidden="true">
+      <div class="stage-banner-tag" id="bannerTag">LEVEL 1</div>
+      <div class="stage-banner-title" id="bannerTitle">Garden Awakening</div>
+      <div class="stage-banner-sub" id="bannerSub">Sort organic scraps into the 3 glowing bins</div>
+    </div>
+
     <!-- Non-destructive Educational Toast Feedback -->
     <div id="eduToast" class="edu-toast hidden" role="status" aria-live="polite">
-      <div class="toast-icon" id="toastIcon">💡</div>
+      <div class="toast-icon-wrap" id="toastIconWrap">
+        <svg class="svg-ico" id="toastSvg"><use href="#ico-leaf"/></svg>
+      </div>
       <div class="toast-content">
         <div class="toast-title" id="toastTitle">Great Composting!</div>
         <div class="toast-msg" id="toastMsg">Green materials supply rich nitrogen to feed microbes.</div>
       </div>
     </div>
 
-    <!-- Bottom Interactive Compost Legend (subtle strip) -->
+    <!-- Bottom Interactive Compost Legend -->
     <div id="legendBar" class="legend-bar hidden">
-      <span class="legend-chip green"><i class="dot"></i> <strong>Green</strong> = Nitrogen (peels, grass, coffee)</span>
-      <span class="legend-chip brown"><i class="dot"></i> <strong>Brown</strong> = Carbon (leaves, twigs, cardboard)</span>
-      <span class="legend-chip soil"><i class="dot"></i> <strong>Finished</strong> = Mature Humus (dark rich soil)</span>
+      <span class="legend-chip green"><i class="dot"></i> <strong>1 · Green</strong> = Nitrogen (peels, grass, coffee)</span>
+      <span class="legend-chip brown"><i class="dot"></i> <strong>2 · Brown</strong> = Carbon (leaves, twigs, cardboard)</span>
+      <span class="legend-chip soil"><i class="dot"></i> <strong>3 · Finished</strong> = Mature Humus (dark rich soil)</span>
     </div>
 
     <!-- MAIN MENU OVERLAY -->
     <section id="mainMenu" class="overlay menu-overlay">
       <div class="menu-card">
         <div class="logo-emblem">
-          <div class="emblem-leaf left"></div>
-          <div class="emblem-leaf right"></div>
-          <span class="emblem-badge">G0494 • NATURE ADVENTURE</span>
+          <svg class="emblem-ico" aria-hidden="true"><use href="#ico-leaf"/></svg>
+          <span class="emblem-badge">G0494 • 5-LEVEL ADVENTURE</span>
+          <svg class="emblem-ico flip" aria-hidden="true"><use href="#ico-leaf"/></svg>
         </div>
         <h1 class="game-title">
           <span>COMPOST</span>
@@ -123,24 +224,35 @@
         <p class="game-tagline">Turn Waste Into Wonders!</p>
 
         <div class="best-score-banner">
-          <span>🏆 Best Total Score:</span>
-          <strong id="menuBestScore">0</strong>
+          <span class="banner-stat"><svg class="svg-ico sm"><use href="#ico-trophy"/></svg> Best: <strong id="menuBestScore">0</strong></span>
           <span class="divider">•</span>
-          <span>⭐ Stars:</span>
-          <strong id="menuTotalStars">0 / 15</strong>
+          <span class="banner-stat"><svg class="svg-ico sm"><use href="#ico-star"/></svg> Stars: <strong id="menuTotalStars">0 / 15</strong></span>
         </div>
 
         <div class="menu-actions">
           <button class="btn btn-primary btn-lg" id="btnPlay">
-            <span>▶ Start Adventure</span>
+            <svg class="svg-ico sm"><use href="#ico-play"/></svg>
+            <span>Start Adventure</span>
           </button>
           <div class="menu-row">
-            <button class="btn btn-secondary" id="btnLevels">🗺 Levels (5)</button>
-            <button class="btn btn-secondary" id="btnHowTo">📖 Guide</button>
+            <button class="btn btn-secondary" id="btnLevels">
+              <svg class="svg-ico sm"><use href="#ico-map"/></svg>
+              <span>Levels (5)</span>
+            </button>
+            <button class="btn btn-secondary" id="btnHowTo">
+              <svg class="svg-ico sm"><use href="#ico-book"/></svg>
+              <span>Guide</span>
+            </button>
           </div>
           <div class="menu-row">
-            <button class="btn btn-ghost" id="btnSettings">⚙ Settings</button>
-            <button class="btn btn-ghost" id="btnMuteMenu">🔊 Sound On</button>
+            <button class="btn btn-ghost" id="btnSettings">
+              <svg class="svg-ico sm"><use href="#ico-gear"/></svg>
+              <span>Settings</span>
+            </button>
+            <button class="btn btn-ghost" id="btnMuteMenu">
+              <svg class="svg-ico sm"><use href="#ico-sound"/></svg>
+              <span>Sound On</span>
+            </button>
           </div>
         </div>
       </div>
@@ -150,8 +262,8 @@
     <section id="levelSelect" class="overlay modal-overlay hidden">
       <div class="modal-card wide-card">
         <div class="modal-header">
-          <h2>Choose Your Garden Stage</h2>
-          <button class="close-btn" data-close="levelSelect" aria-label="Close">✕</button>
+          <h2 class="title-with-ico"><svg class="svg-ico"><use href="#ico-map"/></svg> Choose Your Garden Stage</h2>
+          <button class="close-btn" data-close="levelSelect" aria-label="Close"><svg class="svg-ico sm"><use href="#ico-close"/></svg></button>
         </div>
         <div class="levels-grid" id="levelsGrid"></div>
       </div>
@@ -161,33 +273,35 @@
     <section id="howToModal" class="overlay modal-overlay hidden">
       <div class="modal-card">
         <div class="modal-header">
-          <h2>Compost Guardian Guide</h2>
-          <button class="close-btn" data-close="howToModal" aria-label="Close">✕</button>
+          <h2 class="title-with-ico"><svg class="svg-ico"><use href="#ico-book"/></svg> Compost Guardian Guide</h2>
+          <button class="close-btn" data-close="howToModal" aria-label="Close"><svg class="svg-ico sm"><use href="#ico-close"/></svg></button>
         </div>
         <div class="guide-body">
-          <p class="guide-intro">Help <strong>Coco</strong> turn garden scraps into living, fertile soil! Drag or click &amp; drop each animated material into the glowing bin that matches its role.</p>
+          <p class="guide-intro">Help <strong>Coco</strong> transform garden scraps into living soil across <strong>5 unique levels</strong>! Drag &amp; drop (or click an item and press <strong>1 / 2 / 3</strong>) into the matching bin.</p>
           <div class="guide-cards">
             <div class="guide-item green">
-              <div class="guide-tag">GREEN (Nitrogen)</div>
-              <p>Fresh fruit peels, vegetable scraps, grass clippings &amp; coffee grounds. They spark fast microbial heat!</p>
+              <div class="guide-tag"><span class="chip-dot green"></span> GREEN · Nitrogen</div>
+              <p>Fresh fruit peels, vegetable scraps, grass clippings &amp; coffee grounds. Sparks microbial heat!</p>
             </div>
             <div class="guide-item brown">
-              <div class="guide-tag">BROWN (Carbon)</div>
-              <p>Dry leaves, twigs, dry straw &amp; shredded cardboard. They balance moisture and keep airflow healthy.</p>
+              <div class="guide-tag"><span class="chip-dot brown"></span> BROWN · Carbon</div>
+              <p>Dry leaves, twigs, dry straw &amp; shredded cardboard. Balances moisture and airflow.</p>
             </div>
             <div class="guide-item soil">
-              <div class="guide-tag">FINISHED COMPOST</div>
-              <p>Mature dark humus, rich soil &amp; crumbly eggshell mineral mix. Ready to feed new garden flowers!</p>
+              <div class="guide-tag"><span class="chip-dot soil"></span> FINISHED · Mature Soil</div>
+              <p>Mature dark humus, fertile soil &amp; crushed eggshell mineral mix. Ready for blooms!</p>
             </div>
           </div>
           <div class="guide-tips">
-            <div>🖱️ <strong>Drag &amp; Drop</strong> (Mouse or Touch) — Compatible bins glow warmly.</div>
-            <div>🔥 <strong>Combos</strong> — Consecutive right sorts multiply your score.</div>
-            <div>💡 <strong>Safe Learning</strong> — Mistakes never destroy items! Read the tip and retry.</div>
-            <div>⚙️ <strong>Machines</strong> — Watch conveyor belts, tumbler gauges (💧/🌡️), and shifting clockwork gates in higher levels.</div>
+            <div><svg class="svg-ico sm"><use href="#ico-star"/></svg> <strong>Golden Earthworm:</strong> Drop into any bin for huge bonus points &amp; gauge balance!</div>
+            <div><svg class="svg-ico sm"><use href="#ico-gear"/></svg> <strong>Interactive Tumbler (Lv 3+):</strong> Tap/click the spinning drum to boost moisture balance &amp; earn +15 pts.</div>
+            <div><svg class="svg-ico sm"><use href="#ico-flame"/></svg> <strong>Combos &amp; Safety:</strong> Consecutive right sorts multiply points. Mistakes never destroy items!</div>
           </div>
         </div>
-        <button class="btn btn-primary" data-close="howToModal">Got It, Let’s Compost!</button>
+        <button class="btn btn-primary full-w" data-close="howToModal">
+          <svg class="svg-ico sm"><use href="#ico-leaf"/></svg>
+          <span>Got It, Let’s Compost!</span>
+        </button>
       </div>
     </section>
 
@@ -195,8 +309,8 @@
     <section id="settingsModal" class="overlay modal-overlay hidden">
       <div class="modal-card narrow-card">
         <div class="modal-header">
-          <h2>Settings</h2>
-          <button class="close-btn" data-close="settingsModal" aria-label="Close">✕</button>
+          <h2 class="title-with-ico"><svg class="svg-ico"><use href="#ico-gear"/></svg> Settings</h2>
+          <button class="close-btn" data-close="settingsModal" aria-label="Close"><svg class="svg-ico sm"><use href="#ico-close"/></svg></button>
         </div>
         <div class="settings-list">
           <label class="setting-row">
@@ -205,11 +319,11 @@
             <strong id="volumeVal">70%</strong>
           </label>
           <label class="setting-row toggle-row">
-            <span>Sound Effects &amp; Nature Ambience</span>
+            <span>Sound &amp; Nature Ambience</span>
             <input type="checkbox" id="soundToggle" checked />
           </label>
           <label class="setting-row toggle-row">
-            <span>Show Compost Legend Bar</span>
+            <span>Show Bottom Legend Bar</span>
             <input type="checkbox" id="legendToggle" checked />
           </label>
           <div class="setting-actions">
@@ -225,10 +339,22 @@
         <h2>Game Paused</h2>
         <p class="subtle-text">Coco is taking a breather by the compost heap.</p>
         <div class="menu-actions">
-          <button class="btn btn-primary" id="btnResume">▶ Resume</button>
-          <button class="btn btn-secondary" id="btnRestartPause">↻ Restart Level</button>
-          <button class="btn btn-secondary" id="btnSettingsPause">⚙ Settings</button>
-          <button class="btn btn-ghost" id="btnMainMenuPause">⌂ Main Menu</button>
+          <button class="btn btn-primary" id="btnResume">
+            <svg class="svg-ico sm"><use href="#ico-play"/></svg>
+            <span>Resume</span>
+          </button>
+          <button class="btn btn-secondary" id="btnRestartPause">
+            <svg class="svg-ico sm"><use href="#ico-restart"/></svg>
+            <span>Restart Level</span>
+          </button>
+          <button class="btn btn-secondary" id="btnSettingsPause">
+            <svg class="svg-ico sm"><use href="#ico-gear"/></svg>
+            <span>Settings</span>
+          </button>
+          <button class="btn btn-ghost" id="btnMainMenuPause">
+            <svg class="svg-ico sm"><use href="#ico-home"/></svg>
+            <span>Main Menu</span>
+          </button>
         </div>
       </div>
     </section>
@@ -236,8 +362,10 @@
     <!-- VICTORY SCREEN -->
     <section id="victoryScreen" class="overlay modal-overlay hidden">
       <div class="modal-card center-card victory-card">
-        <div class="trophy-wrap" id="victoryTrophy">🏆</div>
-        <div class="stars-row" id="victoryStars">⭐⭐⭐</div>
+        <div class="trophy-wrap" id="victoryTrophy">
+          <svg class="trophy-svg" id="victoryTrophySvg"><use href="#ico-trophy"/></svg>
+        </div>
+        <div class="stars-row" id="victoryStars"></div>
         <h2 id="victoryTitle">Garden Restored!</h2>
         <p class="subtle-text" id="victorySubtitle">You turned waste into living wonders!</p>
 
@@ -251,8 +379,14 @@
         <div class="menu-actions">
           <button class="btn btn-primary btn-lg" id="btnNextLevel">Next Level →</button>
           <div class="menu-row">
-            <button class="btn btn-secondary" id="btnReplayVictory">↻ Replay</button>
-            <button class="btn btn-ghost" id="btnMenuVictory">⌂ Menu</button>
+            <button class="btn btn-secondary" id="btnReplayVictory">
+              <svg class="svg-ico sm"><use href="#ico-restart"/></svg>
+              <span>Replay</span>
+            </button>
+            <button class="btn btn-ghost" id="btnMenuVictory">
+              <svg class="svg-ico sm"><use href="#ico-home"/></svg>
+              <span>Menu</span>
+            </button>
           </div>
         </div>
       </div>
@@ -261,7 +395,9 @@
     <!-- GAME OVER SCREEN -->
     <section id="gameOverScreen" class="overlay modal-overlay hidden">
       <div class="modal-card center-card gameover-card">
-        <div class="gameover-icon">🍂</div>
+        <div class="gameover-badge">
+          <svg class="trophy-svg"><use href="#ico-leaf"/></svg>
+        </div>
         <h2>So Close, Guardian!</h2>
         <p class="subtle-text" id="gameOverReason">Time ran out before the garden compost was complete.</p>
 
@@ -271,8 +407,14 @@
         </div>
 
         <div class="menu-actions">
-          <button class="btn btn-primary btn-lg" id="btnRetry">↻ Try Again</button>
-          <button class="btn btn-secondary" id="btnMenuGameOver">⌂ Main Menu</button>
+          <button class="btn btn-primary btn-lg" id="btnRetry">
+            <svg class="svg-ico sm"><use href="#ico-restart"/></svg>
+            <span>Try Again</span>
+          </button>
+          <button class="btn btn-secondary" id="btnMenuGameOver">
+            <svg class="svg-ico sm"><use href="#ico-home"/></svg>
+            <span>Main Menu</span>
+          </button>
         </div>
       </div>
     </section>
