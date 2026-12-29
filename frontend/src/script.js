@@ -884,6 +884,7 @@
     if (state.combo >= 2) {
       ui.comboPill.classList.remove('hidden');
       ui.hudCombo.textContent = `x${Math.min(state.combo, 6)}`;
+      ui.comboPill.title = `Current streak: ${state.combo} · Best streak: ${state.maxCombo}`;
     } else {
       ui.comboPill.classList.add('hidden');
     }
