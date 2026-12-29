@@ -202,6 +202,23 @@
       </div>
     </div>
 
+    <!-- Live Compost Collection & C:N Balance Visualization -->
+    <div id="collectionBar" class="collection-bar hidden" aria-label="Collected materials breakdown">
+      <div class="col-chips">
+        <span class="col-chip green" title="Green (Nitrogen) collected"><i class="dot"></i> G <strong id="colGreen">0</strong></span>
+        <span class="col-chip brown" title="Brown (Carbon) collected"><i class="dot"></i> B <strong id="colBrown">0</strong></span>
+        <span class="col-chip soil" title="Finished Compost collected"><i class="dot"></i> F <strong id="colFinished">0</strong></span>
+        <span class="col-chip bonus" title="Golden Earthworms collected"><svg class="svg-ico xs"><use href="#ico-star"/></svg> <strong id="colBonus">0</strong></span>
+      </div>
+      <div class="cn-balance" title="Visual C:N (Brown vs Green) balance ratio">
+        <span class="cn-label">C:N</span>
+        <div class="cn-track">
+          <div class="cn-fill green" id="cnGreenBar" style="width:50%"></div>
+          <div class="cn-fill brown" id="cnBrownBar" style="width:50%"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- Bottom Interactive Compost Legend -->
     <div id="legendBar" class="legend-bar hidden">
       <span class="legend-chip green"><i class="dot"></i> <strong>1 · Green</strong> = Nitrogen (peels, grass, coffee)</span>

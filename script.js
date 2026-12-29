@@ -366,6 +366,13 @@
     tempFill: document.getElementById('tempFill'),
     tempVal: document.getElementById('tempVal'),
     legendBar: document.getElementById('legendBar'),
+    collectionBar: document.getElementById('collectionBar'),
+    colGreen: document.getElementById('colGreen'),
+    colBrown: document.getElementById('colBrown'),
+    colFinished: document.getElementById('colFinished'),
+    colBonus: document.getElementById('colBonus'),
+    cnGreenBar: document.getElementById('cnGreenBar'),
+    cnBrownBar: document.getElementById('cnBrownBar'),
     stageStepper: document.getElementById('stageStepper'),
     stageBanner: document.getElementById('stageBanner'),
     bannerTag: document.getElementById('bannerTag'),
@@ -437,7 +444,9 @@
     bins: [],
     items: [],
     particles: [],
+    ripples: [],
     floatingTexts: [],
+    collected: { green: 0, brown: 0, finished: 0, bonus: 0 },
     clouds: [],
     butterflies: [],
     pollen: [],
@@ -715,7 +724,9 @@
     state.gateTimer = 6.0;
     state.items = [];
     state.particles = [];
+    state.ripples = [];
     state.floatingTexts = [];
+    state.collected = { green: 0, brown: 0, finished: 0, bonus: 0 };
     state.draggedItem = null;
     state.bins = [];
     layoutBins();
@@ -735,6 +746,7 @@
 
     hideAllOverlays();
     ui.hud.classList.remove('hidden');
+    ui.collectionBar.classList.remove('hidden');
     ui.ecoGauges.classList.toggle('hidden', !state.level.tumbler);
     ui.legendBar.classList.toggle('hidden', !saveData.showLegend);
     renderStageStepper();
@@ -801,6 +813,19 @@
       const tempPct = clamp(((state.temperature - 20) / 60) * 100, 5, 100);
       ui.tempFill.style.width = `${tempPct}%`;
       ui.tempVal.textContent = `${tRound}°C`;
+    }
+
+    // Collection counters & C:N balance bar
+    const c = state.collected;
+    if (ui.colGreen) {
+      ui.colGreen.textContent = c.green;
+      ui.colBrown.textContent = c.brown;
+      ui.colFinished.textContent = c.finished;
+      ui.colBonus.textContent = c.bonus;
+      const gn = c.green + c.brown;
+      const gPct = gn > 0 ? Math.round((c.green / gn) * 100) : 50;
+      ui.cnGreenBar.style.width = `${gPct}%`;
+      ui.cnBrownBar.style.width = `${100 - gPct}%`;
     }
   }
 
@@ -1070,6 +1095,12 @@
       }
     }
 
+    if (it.isBonus) {
+      state.collected.bonus += 1;
+    } else if (state.collected[bin.category] !== undefined) {
+      state.collected[bin.category] += 1;
+    }
+
     // Remove sorted item
     const idx = state.items.indexOf(it);
     if (idx !== -1) state.items.splice(idx, 1);
@@ -1082,6 +1113,15 @@
 
     const cx = bin.x + bin.w * 0.5;
     const cy = bin.y + 18;
+    state.ripples.push({
+      x: cx,
+      y: cy,
+      r: 18,
+      maxR: bin.w * 0.68,
+      color: it.isBonus ? PALETTE.gold : CATEGORY_META[bin.category].bright,
+      life: 0.55,
+      maxLife: 0.55,
+    });
     const colors = it.isBonus
       ? [PALETTE.gold, '#FFF3B0', PALETTE.leafBright]
       : [CATEGORY_META[bin.category].bright, PALETTE.gold, PALETTE.creamSoft];
@@ -1185,6 +1225,12 @@
       f.life -= dt;
       f.y -= 52 * dt;
       if (f.life <= 0) state.floatingTexts.splice(i, 1);
+    }
+    for (let i = state.ripples.length - 1; i >= 0; i--) {
+      const rp = state.ripples[i];
+      rp.life -= dt;
+      rp.r = lerp(rp.r, rp.maxR, Math.min(1, dt * 8));
+      if (rp.life <= 0) state.ripples.splice(i, 1);
     }
 
     // Screen shake decay
@@ -2125,20 +2171,35 @@
       ctx.fill();
     });
 
-    // Subtle foreground corner grass & blossoms
+    // Subtle foreground corner grass & blossoms (bloom taller as score climbs!)
+    const bloomBoost = clamp(state.score / Math.max(1, state.level.targetScore), 0, 1);
     state.flowers.forEach((f) => {
       const fx = f.x * w;
       const sway = Math.sin(state.time * 2.1 + f.phase) * 4;
+      const fh = f.h * (0.78 + bloomBoost * 0.58);
       ctx.strokeStyle = '#1E5D39';
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(fx, h);
-      ctx.quadraticCurveTo(fx + sway * 0.6, h - f.h * 0.6, fx + sway, h - f.h);
+      ctx.quadraticCurveTo(fx + sway * 0.6, h - fh * 0.6, fx + sway, h - fh);
       ctx.stroke();
       ctx.fillStyle = f.petal;
       ctx.beginPath();
-      ctx.arc(fx + sway, h - f.h, 4.2, 0, Math.PI * 2);
+      ctx.arc(fx + sway, h - fh, 3.8 + bloomBoost * 2.4, 0, Math.PI * 2);
       ctx.fill();
+    });
+
+    // Organic Expanding Ripple Rings on collection
+    state.ripples.forEach((rp) => {
+      const alpha = clamp(rp.life / rp.maxLife, 0, 1);
+      ctx.save();
+      ctx.globalAlpha = alpha * 0.72;
+      ctx.strokeStyle = rp.color;
+      ctx.lineWidth = 4 * alpha;
+      ctx.beginPath();
+      ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.36, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
     });
 
     // Burst Particles
@@ -2319,6 +2380,7 @@
     state.items = [];
     hideAllOverlays();
     ui.hud.classList.add('hidden');
+    ui.collectionBar.classList.add('hidden');
     ui.legendBar.classList.add('hidden');
     ui.eduToast.classList.add('hidden');
     refreshMenuStats();
