@@ -430,6 +430,8 @@
     'Dry leaves, twigs, and cardboard create tiny air pockets so microbes can breathe.',
     'Healthy active compost warms up naturally between 42°C and 65°C!',
     'Golden Earthworms aerate the heap and supercharge your score in any bin.',
+    'Click the spinning compost tumbler in Levels 3–5 to balance moisture and earn bonus points!',
+    'Press 1, 2, or 3 on your keyboard to quick-sort the active organic item into a bin.',
   ];
 
   // Clean, reusable Loading Screen controller (used on launch & between levels)
