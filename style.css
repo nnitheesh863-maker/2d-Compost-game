@@ -1044,11 +1044,55 @@ html, body {
   align-items: center;
   justify-content: center;
   padding: 20px;
+  overflow: hidden;
   background:
-    radial-gradient(circle at 22% 20%, rgba(120, 185, 87, 0.28), transparent 45%),
-    radial-gradient(circle at 80% 78%, rgba(242, 198, 109, 0.22), transparent 42%),
-    linear-gradient(160deg, #174c36 0%, #0e3223 55%, #091f16 100%);
-  transition: opacity 0.4s ease, visibility 0.4s ease;
+    radial-gradient(circle at 18% 22%, rgba(151, 217, 108, 0.36), transparent 46%),
+    radial-gradient(circle at 82% 76%, rgba(242, 198, 109, 0.34), transparent 44%),
+    radial-gradient(circle at 52% 10%, rgba(77, 180, 215, 0.24), transparent 48%),
+    linear-gradient(155deg, #1b5c43 0%, #103a2a 52%, #081e15 100%);
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.loader-rays {
+  position: absolute;
+  width: 140vmax;
+  height: 140vmax;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(242, 198, 109, 0.08) 0deg 10deg,
+    transparent 10deg 30deg
+  );
+  animation: raysRotate 36s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes raysRotate {
+  to { transform: rotate(360deg); }
+}
+
+.loader-orbs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.loader-orbs .orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(1px);
+  opacity: 0.72;
+  animation: orbFloat 6s ease-in-out infinite alternate;
+}
+.orb.o1 { width: 12px; height: 12px; left: 14%; top: 24%; background: #97d96c; animation-duration: 5.2s; }
+.orb.o2 { width: 16px; height: 16px; left: 82%; top: 20%; background: #f2c66d; animation-duration: 6.8s; }
+.orb.o3 { width: 10px; height: 10px; left: 26%; top: 78%; background: #f6d884; animation-duration: 5.9s; }
+.orb.o4 { width: 14px; height: 14px; left: 74%; top: 74%; background: #78b957; animation-duration: 7.1s; }
+.orb.o5 { width: 9px; height: 9px; left: 50%; top: 14%; background: #9be3fa; animation-duration: 4.8s; }
+.orb.o6 { width: 11px; height: 11px; left: 88%; top: 50%; background: #e58b52; animation-duration: 6.3s; }
+
+@keyframes orbFloat {
+  from { transform: translateY(0) scale(0.9); opacity: 0.45; }
+  to { transform: translateY(-24px) scale(1.25); opacity: 0.92; }
 }
 
 .loading-screen.fade-out {
@@ -1058,13 +1102,18 @@ html, body {
 }
 
 .loader-card {
-  width: min(460px, 100%);
+  position: relative;
+  z-index: 2;
+  width: min(468px, 100%);
   text-align: center;
   padding: 36px 28px 30px;
-  border-radius: 30px;
-  background: linear-gradient(180deg, rgba(250, 244, 230, 0.96), rgba(241, 230, 204, 0.94));
+  border-radius: 32px;
+  background: linear-gradient(180deg, rgba(252, 247, 234, 0.97), rgba(241, 229, 200, 0.95));
   border: 4px solid var(--harvest-gold);
-  box-shadow: 0 10px 0 var(--soil-dark), 0 28px 60px rgba(0, 0, 0, 0.48);
+  box-shadow:
+    0 12px 0 var(--soil-dark),
+    0 0 0 6px rgba(120, 185, 87, 0.24),
+    0 30px 70px rgba(0, 0, 0, 0.52);
 }
 
 /* 3D Modeled Rotating Compost Master Crest Logo */
@@ -1172,10 +1221,29 @@ html, body {
   height: 20px;
 }
 
+.logo3d-sheen {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(
+    120deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 66%
+  );
+  transform: translateX(-120%);
+  animation: sheenSweep 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sheenSweep {
+  0%, 25% { transform: translateX(-120%); }
+  70%, 100% { transform: translateX(120%); }
+}
+
 .logo3d-orbit {
   position: absolute;
-  width: 126px;
-  height: 126px;
+  width: 128px;
+  height: 128px;
   border-radius: 50%;
   border: 3px solid transparent;
   border-top-color: var(--leaf-bright);
@@ -1183,6 +1251,20 @@ html, body {
   transform: rotateX(68deg);
   animation: orbitSpin 2s linear infinite;
   pointer-events: none;
+}
+
+.logo3d-orbit.orbit2 {
+  width: 138px;
+  height: 138px;
+  border-top-color: transparent;
+  border-bottom-color: var(--organic-orange);
+  border-left-color: #9be3fa;
+  transform: rotateX(74deg) rotateY(26deg);
+  animation: orbitSpin2 2.8s linear infinite reverse;
+}
+
+@keyframes orbitSpin2 {
+  to { transform: rotateX(74deg) rotateY(26deg) rotateZ(360deg); }
 }
 
 @keyframes orbitSpin {
