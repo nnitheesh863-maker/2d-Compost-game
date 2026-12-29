@@ -845,6 +845,13 @@
     ].forEach((el) => el.classList.add('hidden'));
   }
 
+  function formatTimer(totalSeconds) {
+    const s = Math.max(0, Math.ceil(totalSeconds));
+    const mins = Math.floor(s / 60);
+    const secs = s % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  }
+
   let lastHudKey = '';
   function updateHUD() {
     const lv = state.level;
@@ -872,9 +879,7 @@
     }
 
     if (lv.timeLimit > 0) {
-      const mins = Math.floor(secsLeft / 60);
-      const secs = secsLeft % 60;
-      ui.hudTimer.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+      ui.hudTimer.textContent = formatTimer(secsLeft);
       ui.timerPill.classList.toggle('urgent', state.timeLeft <= 15);
     } else {
       ui.hudTimer.textContent = '∞';
