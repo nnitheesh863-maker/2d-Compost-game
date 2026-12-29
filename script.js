@@ -414,7 +414,58 @@
     legendToggle: document.getElementById('legendToggle'),
     btnMuteHud: document.getElementById('btnMuteHud'),
     btnMuteMenu: document.getElementById('btnMuteMenu'),
+    loadingScreen: document.getElementById('loadingScreen'),
+    loaderTag: document.getElementById('loaderTag'),
+    loaderTitle: document.getElementById('loaderTitle'),
+    loaderSub: document.getElementById('loaderSub'),
+    loaderBarFill: document.getElementById('loaderBarFill'),
+    loaderPct: document.getElementById('loaderPct'),
+    loaderTip: document.getElementById('loaderTip'),
   };
+
+  // Educational tips shown during loading & level transitions
+  const ECO_TIPS = [
+    'Mixing Green (Nitrogen) and Brown (Carbon) creates dark, nutrient-rich compost faster!',
+    'Onion scraps, coffee grounds, and green leaves are all nitrogen-rich Green materials.',
+    'Dry leaves, twigs, and cardboard create tiny air pockets so microbes can breathe.',
+    'Healthy active compost warms up naturally between 42°C and 65°C!',
+    'Golden Earthworms aerate the heap and supercharge your score in any bin.',
+  ];
+
+  // Clean, reusable Loading Screen controller (used on launch & between levels)
+  let loaderTimer = null;
+  function showLoadingScreen({ tag, title, subtitle, duration = 1200, onComplete }) {
+    if (!ui.loadingScreen) {
+      if (onComplete) onComplete();
+      return;
+    }
+    clearInterval(loaderTimer);
+    ui.loaderTag.textContent = tag;
+    ui.loaderTitle.textContent = title;
+    ui.loaderSub.textContent = subtitle;
+    ui.loaderTip.textContent = `Eco Tip: ${ECO_TIPS[Math.floor(Math.random() * ECO_TIPS.length)]}`;
+    ui.loaderBarFill.style.width = '0%';
+    ui.loaderPct.textContent = '0%';
+    ui.loadingScreen.classList.remove('fade-out');
+
+    const start = performance.now();
+    loaderTimer = setInterval(() => {
+      const progress = Math.min(1, (performance.now() - start) / duration);
+      // Smooth ease-out curve so the bar feels snappy & alive
+      const eased = 1 - Math.pow(1 - progress, 2.2);
+      const pct = Math.round(eased * 100);
+      ui.loaderBarFill.style.width = `${pct}%`;
+      ui.loaderPct.textContent = `${pct}%`;
+
+      if (progress >= 1) {
+        clearInterval(loaderTimer);
+        if (onComplete) onComplete();
+        setTimeout(() => {
+          ui.loadingScreen.classList.add('fade-out');
+        }, 120);
+      }
+    }, 30);
+  }
 
   // ---- Game State ----
   const state = {
@@ -2449,7 +2500,15 @@
   document.getElementById('btnNextLevel').addEventListener('click', () => {
     audio.click();
     const nextIdx = state.levelIdx + 1 < LEVELS.length ? state.levelIdx + 1 : 0;
-    startLevel(nextIdx);
+    const nextLv = LEVELS[nextIdx];
+    hideAllOverlays();
+    showLoadingScreen({
+      tag: `LEVEL ${nextLv.id} OF ${LEVELS.length} · ${nextLv.difficulty.toUpperCase()}`,
+      title: nextLv.name,
+      subtitle: nextLv.objective,
+      duration: 1150,
+      onComplete: () => startLevel(nextIdx),
+    });
   });
 
   document.getElementById('btnReplayVictory').addEventListener('click', () => startLevel(state.levelIdx));
@@ -2534,4 +2593,12 @@
   syncAudioUI();
   refreshMenuStats();
   requestAnimationFrame(loop);
+
+  // Brief welcome loading screen when the game first opens
+  showLoadingScreen({
+    tag: 'COMPOST MASTER · G0494',
+    title: 'Growing Your Garden...',
+    subtitle: 'Loading 5 levels, Coco & organic materials',
+    duration: 1100,
+  });
 })();
