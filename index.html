@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Compost Master — Turn Waste Into Wonders!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Full-bleed live HTML5 Canvas world (2.5D layered garden) -->
+    <canvas id="gameCanvas" aria-label="Compost Master Game Canvas"></canvas>
+
+    <!-- In-Game HUD -->
+    <header id="hud" class="hud hidden" aria-live="polite">
+      <div class="hud-left">
+        <div class="wood-pill level-badge">
+          <span class="badge-icon" aria-hidden="true">🌿</span>
+          <div>
+            <div class="hud-label" id="hudLevelTag">LEVEL 1</div>
+            <div class="hud-value" id="hudLevelName">Garden Awakening</div>
+          </div>
+        </div>
+
+        <div class="wood-pill stat-pill">
+          <span class="stat-icon" aria-hidden="true">⭐</span>
+          <div>
+            <div class="hud-label">SCORE</div>
+            <div class="hud-value" id="hudScore">0 / 500</div>
+          </div>
+        </div>
+
+        <div class="wood-pill stat-pill combo-pill hidden" id="comboPill">
+          <span class="stat-icon" aria-hidden="true">🔥</span>
+          <div>
+            <div class="hud-label">COMBO</div>
+            <div class="hud-value" id="hudCombo">x2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="hudObjective">Sort organic materials into the right bins</span>
+            <span id="hudProgressPct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="hudProgressFill"></div>
+            <span class="progress-sparkle" id="hudProgressSparkle"></span>
+          </div>
+        </div>
+
+        <!-- Compost Ecosystem Gauges (Active from Level 3+) -->
+        <div class="eco-gauges hidden" id="ecoGauges">
+          <div class="eco-gauge" title="Compost Moisture">
+            <span class="gauge-icon">💧</span>
+            <div class="gauge-bar"><div class="gauge-fill moisture" id="moistureFill"></div></div>
+            <span class="gauge-val" id="moistureVal">55%</span>
+          </div>
+          <div class="eco-gauge" title="Compost Temperature">
+            <span class="gauge-icon">🌡️</span>
+            <div class="gauge-bar"><div class="gauge-fill temp" id="tempFill"></div></div>
+            <span class="gauge-val" id="tempVal">52°C</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="wood-pill stat-pill timer-pill" id="timerPill">
+          <span class="stat-icon" aria-hidden="true">⏳</span>
+          <div>
+            <div class="hud-label" id="hudTimerLabel">TIME</div>
+            <div class="hud-value" id="hudTimer">∞</div>
+          </div>
+        </div>
+
+        <div class="wood-pill stat-pill lives-pill" id="mistakesPill">
+          <span class="stat-icon" aria-hidden="true">🍃</span>
+          <div>
+            <div class="hud-label">MISTAKES</div>
+            <div class="hud-value" id="hudMistakes">0</div>
+          </div>
+        </div>
+
+        <button class="icon-btn" id="btnHint" title="Show composting guide" aria-label="Show composting guide">?</button>
+        <button class="icon-btn" id="btnMuteHud" title="Toggle sound" aria-label="Toggle sound">🔊</button>
+        <button class="icon-btn" id="btnPause" title="Pause game" aria-label="Pause game">⏸</button>
+      </div>
+    </header>
+
+    <!-- Non-destructive Educational Toast Feedback -->
+    <div id="eduToast" class="edu-toast hidden" role="status" aria-live="polite">
+      <div class="toast-icon" id="toastIcon">💡</div>
+      <div class="toast-content">
+        <div class="toast-title" id="toastTitle">Great Composting!</div>
+        <div class="toast-msg" id="toastMsg">Green materials supply rich nitrogen to feed microbes.</div>
+      </div>
+    </div>
+
+    <!-- Bottom Interactive Compost Legend (subtle strip) -->
+    <div id="legendBar" class="legend-bar hidden">
+      <span class="legend-chip green"><i class="dot"></i> <strong>Green</strong> = Nitrogen (peels, grass, coffee)</span>
+      <span class="legend-chip brown"><i class="dot"></i> <strong>Brown</strong> = Carbon (leaves, twigs, cardboard)</span>
+      <span class="legend-chip soil"><i class="dot"></i> <strong>Finished</strong> = Mature Humus (dark rich soil)</span>
+    </div>
+
+    <!-- MAIN MENU OVERLAY -->
+    <section id="mainMenu" class="overlay menu-overlay">
+      <div class="menu-card">
+        <div class="logo-emblem">
+          <div class="emblem-leaf left"></div>
+          <div class="emblem-leaf right"></div>
+          <span class="emblem-badge">G0494 • NATURE ADVENTURE</span>
+        </div>
+        <h1 class="game-title">
+          <span>COMPOST</span>
+          <span class="title-accent">MASTER</span>
+        </h1>
+        <p class="game-tagline">Turn Waste Into Wonders!</p>
+
+        <div class="best-score-banner">
+          <span>🏆 Best Total Score:</span>
+          <strong id="menuBestScore">0</strong>
+          <span class="divider">•</span>
+          <span>⭐ Stars:</span>
+          <strong id="menuTotalStars">0 / 15</strong>
+        </div>
+
+        <div class="menu-actions">
+          <button class="btn btn-primary btn-lg" id="btnPlay">
+            <span>▶ Start Adventure</span>
+          </button>
+          <div class="menu-row">
+            <button class="btn btn-secondary" id="btnLevels">🗺 Levels (5)</button>
+            <button class="btn btn-secondary" id="btnHowTo">📖 Guide</button>
+          </div>
+          <div class="menu-row">
+            <button class="btn btn-ghost" id="btnSettings">⚙ Settings</button>
+            <button class="btn btn-ghost" id="btnMuteMenu">🔊 Sound On</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL SELECTION -->
+    <section id="levelSelect" class="overlay modal-overlay hidden">
+      <div class="modal-card wide-card">
+        <div class="modal-header">
+          <h2>Choose Your Garden Stage</h2>
+          <button class="close-btn" data-close="levelSelect" aria-label="Close">✕</button>
+        </div>
+        <div class="levels-grid" id="levelsGrid"></div>
+      </div>
+    </section>
+
+    <!-- HOW TO PLAY / COMPOST GUIDE -->
+    <section id="howToModal" class="overlay modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Compost Guardian Guide</h2>
+          <button class="close-btn" data-close="howToModal" aria-label="Close">✕</button>
+        </div>
+        <div class="guide-body">
+          <p class="guide-intro">Help <strong>Coco</strong> turn garden scraps into living, fertile soil! Drag or click &amp; drop each animated material into the glowing bin that matches its role.</p>
+          <div class="guide-cards">
+            <div class="guide-item green">
+              <div class="guide-tag">GREEN (Nitrogen)</div>
+              <p>Fresh fruit peels, vegetable scraps, grass clippings &amp; coffee grounds. They spark fast microbial heat!</p>
+            </div>
+            <div class="guide-item brown">
+              <div class="guide-tag">BROWN (Carbon)</div>
+              <p>Dry leaves, twigs, dry straw &amp; shredded cardboard. They balance moisture and keep airflow healthy.</p>
+            </div>
+            <div class="guide-item soil">
+              <div class="guide-tag">FINISHED COMPOST</div>
+              <p>Mature dark humus, rich soil &amp; crumbly eggshell mineral mix. Ready to feed new garden flowers!</p>
+            </div>
+          </div>
+          <div class="guide-tips">
+            <div>🖱️ <strong>Drag &amp; Drop</strong> (Mouse or Touch) — Compatible bins glow warmly.</div>
+            <div>🔥 <strong>Combos</strong> — Consecutive right sorts multiply your score.</div>
+            <div>💡 <strong>Safe Learning</strong> — Mistakes never destroy items! Read the tip and retry.</div>
+            <div>⚙️ <strong>Machines</strong> — Watch conveyor belts, tumbler gauges (💧/🌡️), and shifting clockwork gates in higher levels.</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" data-close="howToModal">Got It, Let’s Compost!</button>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settingsModal" class="overlay modal-overlay hidden">
+      <div class="modal-card narrow-card">
+        <div class="modal-header">
+          <h2>Settings</h2>
+          <button class="close-btn" data-close="settingsModal" aria-label="Close">✕</button>
+        </div>
+        <div class="settings-list">
+          <label class="setting-row">
+            <span>Master Volume</span>
+            <input type="range" id="volumeSlider" min="0" max="100" value="70" />
+            <strong id="volumeVal">70%</strong>
+          </label>
+          <label class="setting-row toggle-row">
+            <span>Sound Effects &amp; Nature Ambience</span>
+            <input type="checkbox" id="soundToggle" checked />
+          </label>
+          <label class="setting-row toggle-row">
+            <span>Show Compost Legend Bar</span>
+            <input type="checkbox" id="legendToggle" checked />
+          </label>
+          <div class="setting-actions">
+            <button class="btn btn-danger-outline" id="btnResetProgress">Reset Saved Progress</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAUSE MENU -->
+    <section id="pauseMenu" class="overlay modal-overlay hidden">
+      <div class="modal-card narrow-card center-card">
+        <h2>Game Paused</h2>
+        <p class="subtle-text">Coco is taking a breather by the compost heap.</p>
+        <div class="menu-actions">
+          <button class="btn btn-primary" id="btnResume">▶ Resume</button>
+          <button class="btn btn-secondary" id="btnRestartPause">↻ Restart Level</button>
+          <button class="btn btn-secondary" id="btnSettingsPause">⚙ Settings</button>
+          <button class="btn btn-ghost" id="btnMainMenuPause">⌂ Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VICTORY SCREEN -->
+    <section id="victoryScreen" class="overlay modal-overlay hidden">
+      <div class="modal-card center-card victory-card">
+        <div class="trophy-wrap" id="victoryTrophy">🏆</div>
+        <div class="stars-row" id="victoryStars">⭐⭐⭐</div>
+        <h2 id="victoryTitle">Garden Restored!</h2>
+        <p class="subtle-text" id="victorySubtitle">You turned waste into living wonders!</p>
+
+        <div class="stats-grid">
+          <div class="stat-box"><span>Score</span><strong id="vicScore">0</strong></div>
+          <div class="stat-box"><span>Accuracy</span><strong id="vicAccuracy">100%</strong></div>
+          <div class="stat-box"><span>Sorted</span><strong id="vicSorted">0</strong></div>
+          <div class="stat-box"><span>Time Bonus</span><strong id="vicTimeBonus">+0</strong></div>
+        </div>
+
+        <div class="menu-actions">
+          <button class="btn btn-primary btn-lg" id="btnNextLevel">Next Level →</button>
+          <div class="menu-row">
+            <button class="btn btn-secondary" id="btnReplayVictory">↻ Replay</button>
+            <button class="btn btn-ghost" id="btnMenuVictory">⌂ Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME OVER SCREEN -->
+    <section id="gameOverScreen" class="overlay modal-overlay hidden">
+      <div class="modal-card center-card gameover-card">
+        <div class="gameover-icon">🍂</div>
+        <h2>So Close, Guardian!</h2>
+        <p class="subtle-text" id="gameOverReason">Time ran out before the garden compost was complete.</p>
+
+        <div class="stats-grid">
+          <div class="stat-box"><span>Final Score</span><strong id="goScore">0</strong></div>
+          <div class="stat-box"><span>Sorted</span><strong id="goSorted">0</strong></div>
+        </div>
+
+        <div class="menu-actions">
+          <button class="btn btn-primary btn-lg" id="btnRetry">↻ Try Again</button>
+          <button class="btn btn-secondary" id="btnMenuGameOver">⌂ Main Menu</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
