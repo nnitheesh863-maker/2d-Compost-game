@@ -2676,9 +2676,16 @@
     showToast('🌱', 'Progress Reset', 'Starting fresh from Level 1!', 'good', 2.4);
   });
 
-  // Keyboard shortcuts: Escape / P to pause, 1 / 2 / 3 to quick-sort topmost/dragged item
+  // Keyboard shortcuts: Escape / P to pause, R to restart level, 1 / 2 / 3 to quick-sort
   window.addEventListener('keydown', (e) => {
     if (state.isLoading) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (e.key.toLowerCase() === 'r' && state.mode === 'playing') {
+      audio.click();
+      startLevel(state.levelIdx);
+      return;
+    }
     if (e.key === 'Escape' || e.key.toLowerCase() === 'p') {
       if (state.mode === 'playing') {
         state.mode = 'paused';
