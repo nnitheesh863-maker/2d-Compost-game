@@ -42,8 +42,12 @@
       tip: 'Vegetable scraps are fast-breaking Green materials that fuel active heat.'
     },
     {
-      id: 'leafyGreens', name: 'Fresh Veggies', category: 'green', minLevel: 1,
-      tip: 'Fresh greens feed microorganisms and keep decomposition lively.'
+      id: 'leafyGreens', name: 'Green Leaves', category: 'green', minLevel: 1,
+      tip: 'Fresh green leaves are packed with nitrogen and moisture to feed microbes!'
+    },
+    {
+      id: 'onion', name: 'Onion Scraps', category: 'green', minLevel: 1,
+      tip: 'Onion skins and scraps are nitrogen-rich Green materials that break down into fertile compost.'
     },
     {
       id: 'grassClippings', name: 'Grass Clippings', category: 'green', minLevel: 2,
@@ -1688,12 +1692,11 @@
       ctx.ellipse(x + b.w * 0.5, b.y + b.h + 2, b.w * 0.48, 11, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Compatible highlight glow halo
-      if (compatible || b.glow > 0.05) {
-        const alpha = compatible ? 0.55 + Math.sin(state.time * 9) * 0.2 : b.glow * 0.7;
+      // Soft celebration glow flash after sorting (no pre-drop guiding highlight)
+      if (b.glow > 0.05) {
         ctx.strokeStyle = meta.bright;
-        ctx.lineWidth = compatible ? 7 : 5;
-        ctx.globalAlpha = alpha;
+        ctx.lineWidth = 5;
+        ctx.globalAlpha = b.glow * 0.72;
         roundRectPath(ctx, x - 5, y - 5, b.w + 10, b.h + 10, 20);
         ctx.stroke();
         ctx.globalAlpha = 1;
@@ -1960,10 +1963,96 @@
         c.fill(); c.stroke();
         break;
       }
-      case 'leafyGreens':
+      case 'leafyGreens': {
+        // Rich layered fresh green leaves with midribs & veins
+        const leaves = [
+          { rx: -0.45, scale: 0.88, col: '#4F9E3C' },
+          { rx: 0.45, scale: 0.88, col: '#5FB145' },
+          { rx: 0, scale: 1.0, col: PALETTE.leafBright },
+        ];
+        leaves.forEach((lf) => {
+          c.save();
+          c.rotate(lf.rx);
+          c.scale(lf.scale, lf.scale);
+          c.fillStyle = lf.col;
+          c.strokeStyle = '#174C36';
+          c.lineWidth = 2.1;
+          c.beginPath();
+          c.moveTo(0, r * 0.62);
+          c.quadraticCurveTo(-r * 0.46, r * 0.05, 0, -r * 0.72);
+          c.quadraticCurveTo(r * 0.46, r * 0.05, 0, r * 0.62);
+          c.closePath();
+          c.fill(); c.stroke();
+          // Leaf midrib & tiny side veins
+          c.strokeStyle = 'rgba(241, 230, 204, 0.72)';
+          c.lineWidth = 1.6;
+          c.beginPath();
+          c.moveTo(0, r * 0.5);
+          c.lineTo(0, -r * 0.52);
+          c.moveTo(0, r * 0.14); c.lineTo(-r * 0.18, -r * 0.06);
+          c.moveTo(0, r * 0.14); c.lineTo(r * 0.18, -r * 0.06);
+          c.moveTo(0, -r * 0.18); c.lineTo(-r * 0.13, -r * 0.34);
+          c.moveTo(0, -r * 0.18); c.lineTo(r * 0.13, -r * 0.34);
+          c.stroke();
+          c.restore();
+        });
+        break;
+      }
+      case 'onion': {
+        // Layered purple-red onion bulb with roots, papery ribs & specular gleam
+        c.strokeStyle = '#431838';
+        c.lineWidth = 2.2;
+        const bodyGrad = c.createRadialGradient(-r * 0.18, -r * 0.12, r * 0.08, 0, r * 0.1, r * 0.72);
+        bodyGrad.addColorStop(0, '#E397C2');
+        bodyGrad.addColorStop(0.5, '#A6467C');
+        bodyGrad.addColorStop(1, '#68214A');
+        c.fillStyle = bodyGrad;
+        c.beginPath();
+        c.moveTo(0, -r * 0.74);
+        c.bezierCurveTo(r * 0.24, -r * 0.42, r * 0.74, -r * 0.16, r * 0.62, r * 0.34);
+        c.quadraticCurveTo(r * 0.36, r * 0.68, 0, r * 0.66);
+        c.quadraticCurveTo(-r * 0.36, r * 0.68, -r * 0.62, r * 0.34);
+        c.bezierCurveTo(-r * 0.74, -r * 0.16, -r * 0.24, -r * 0.42, 0, -r * 0.74);
+        c.closePath();
+        c.fill(); c.stroke();
+
+        // Subtle curved layer striations
+        c.strokeStyle = 'rgba(250, 224, 240, 0.42)';
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.moveTo(0, -r * 0.56); c.quadraticCurveTo(-r * 0.32, r * 0.08, -r * 0.18, r * 0.58);
+        c.moveTo(0, -r * 0.56); c.quadraticCurveTo(r * 0.32, r * 0.08, r * 0.18, r * 0.58);
+        c.moveTo(0, -r * 0.56); c.lineTo(0, r * 0.6);
+        c.stroke();
+
+        // Specular highlight
+        c.fillStyle = 'rgba(255, 245, 252, 0.46)';
+        c.beginPath();
+        c.ellipse(-r * 0.22, -r * 0.06, r * 0.1, r * 0.22, -0.35, 0, Math.PI * 2);
+        c.fill();
+
+        // Tiny root whiskers
+        c.strokeStyle = '#E8D6B5';
+        c.lineWidth = 1.8;
+        c.beginPath();
+        c.moveTo(-4, r * 0.65); c.lineTo(-7, r * 0.82);
+        c.moveTo(0, r * 0.66); c.lineTo(0, r * 0.85);
+        c.moveTo(4, r * 0.65); c.lineTo(7, r * 0.82);
+        c.stroke();
+
+        // Crisp papery top tuft
+        c.fillStyle = '#D7B98E';
+        c.strokeStyle = '#5A3A1E';
+        c.lineWidth = 1.5;
+        c.beginPath();
+        c.moveTo(-4, -r * 0.68); c.lineTo(-7, -r * 0.84); c.lineTo(0, -r * 0.72);
+        c.lineTo(6, -r * 0.86); c.lineTo(4, -r * 0.68);
+        c.closePath();
+        c.fill(); c.stroke();
+        break;
+      }
       case 'grassClippings': {
-        const col = id === 'grassClippings' ? '#5DAA40' : PALETTE.leafBright;
-        c.fillStyle = col;
+        c.fillStyle = '#5DAA40';
         for (let i = -2; i <= 2; i++) {
           c.save(); c.rotate(i * 0.32);
           c.beginPath(); c.ellipse(0, -4, 7, r * 0.58, 0, 0, Math.PI * 2);
@@ -2238,39 +2327,6 @@
     });
   }
 
-  function drawDragGuide() {
-    const it = state.draggedItem;
-    if (!it || state.mode !== 'playing') return;
-    const targetBin = state.bins.find(
-      (b) => !b.blocked && (it.category === 'any' || b.category === it.category)
-    );
-    if (!targetBin) return;
-
-    const sx = it.x;
-    const sy = it.y;
-    const tx = targetBin.x + targetBin.w * 0.5;
-    const ty = targetBin.y + 12;
-    const cx = (sx + tx) * 0.5;
-    const cy = Math.min(sy, ty) - 48;
-
-    ctx.save();
-    ctx.setLineDash([8, 8]);
-    ctx.lineDashOffset = -state.time * 42;
-    ctx.strokeStyle = CATEGORY_META[targetBin.category].bright;
-    ctx.globalAlpha = 0.72;
-    ctx.lineWidth = 3.5;
-    ctx.beginPath();
-    ctx.moveTo(sx, sy);
-    ctx.quadraticCurveTo(cx, cy, tx, ty);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = CATEGORY_META[targetBin.category].bright;
-    ctx.beginPath();
-    ctx.arc(tx, ty, 6 + Math.sin(state.time * 8) * 2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
   function render() {
     ctx.save();
     if (state.shake > 0.2) {
@@ -2280,7 +2336,6 @@
     drawCoco();
     if (state.mode !== 'menu') {
       drawBins();
-      drawDragGuide();
       drawItems();
     }
     drawForeground();
