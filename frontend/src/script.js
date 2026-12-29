@@ -223,13 +223,24 @@
   // ---- Save Data (localStorage) ----
   const SAVE_KEY = 'compost_master_save_v1';
   const defaultSave = () => ({
+    playerName: '',
     unlocked: 1,
     bestScores: {},
     stars: {},
+    leaderboard: [],
     soundOn: true,
     volume: 0.7,
     showLegend: true,
   });
+
+  // Starter guardians so the leaderboard looks vibrant before the player climbs to #1
+  const SEED_LEADERBOARD = [
+    { name: 'Flora', score: 6200, stars: 15, seeded: true },
+    { name: 'Rowan', score: 4850, stars: 12, seeded: true },
+    { name: 'Mira', score: 3420, stars: 9, seeded: true },
+    { name: 'Sprout', score: 2150, stars: 6, seeded: true },
+    { name: 'Oakley', score: 1100, stars: 3, seeded: true },
+  ];
 
   function loadSave() {
     try {
@@ -389,6 +400,12 @@
     mainMenu: document.getElementById('mainMenu'),
     menuBestScore: document.getElementById('menuBestScore'),
     menuTotalStars: document.getElementById('menuTotalStars'),
+    menuPlayerName: document.getElementById('menuPlayerName'),
+    nameModal: document.getElementById('nameModal'),
+    nameForm: document.getElementById('nameForm'),
+    playerNameInput: document.getElementById('playerNameInput'),
+    leaderboardModal: document.getElementById('leaderboardModal'),
+    leaderboardList: document.getElementById('leaderboardList'),
     levelSelect: document.getElementById('levelSelect'),
     levelsGrid: document.getElementById('levelsGrid'),
     howToModal: document.getElementById('howToModal'),
@@ -889,11 +906,69 @@
     }
   }
 
+  function getPlayerTotals() {
+    const score = Object.values(saveData.bestScores).reduce((a, b) => a + b, 0);
+    const stars = Object.values(saveData.stars).reduce((a, b) => a + b, 0);
+    return { score, stars };
+  }
+
+  function upsertLeaderboard() {
+    const name = (saveData.playerName || 'Guardian').trim();
+    const { score, stars } = getPlayerTotals();
+    if (!Array.isArray(saveData.leaderboard)) saveData.leaderboard = [];
+    const existing = saveData.leaderboard.find((e) => e.isCurrent);
+    if (existing) {
+      existing.name = name;
+      existing.score = Math.max(existing.score, score);
+      existing.stars = Math.max(existing.stars, stars);
+    } else {
+      saveData.leaderboard.push({ name, score, stars, isCurrent: true });
+    }
+    persistSave();
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    }[ch]));
+  }
+
+  function renderLeaderboard() {
+    if (!ui.leaderboardList) return;
+    upsertLeaderboard();
+    const merged = [...SEED_LEADERBOARD, ...saveData.leaderboard]
+      .sort((a, b) => b.score - a.score || b.stars - a.stars)
+      .slice(0, 10);
+
+    ui.leaderboardList.innerHTML = merged.map((entry, idx) => {
+      const rank = idx + 1;
+      const rankCls = rank <= 3 ? ` r${rank}` : '';
+      const youCls = entry.isCurrent ? ' you' : '';
+      return `
+        <div class="lb-row${youCls}">
+          <span class="lb-rank${rankCls}">${rank}</span>
+          <span class="lb-name">${escapeHtml(entry.name)}${entry.isCurrent ? ' (You)' : ''}</span>
+          <span class="lb-stars"><svg class="svg-ico sm"><use href="#ico-star"/></svg>${entry.stars}</span>
+          <span class="lb-score">${entry.score.toLocaleString()}</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function openNameModal() {
+    if (!ui.nameModal) return;
+    ui.playerNameInput.value = saveData.playerName || '';
+    ui.nameModal.classList.remove('hidden');
+    setTimeout(() => ui.playerNameInput.focus(), 60);
+  }
+
   function refreshMenuStats() {
-    const bestTotal = Object.values(saveData.bestScores).reduce((a, b) => a + b, 0);
-    const starsTotal = Object.values(saveData.stars).reduce((a, b) => a + b, 0);
-    ui.menuBestScore.textContent = bestTotal;
-    ui.menuTotalStars.textContent = `${starsTotal} / ${LEVELS.length * 3}`;
+    const { score, stars } = getPlayerTotals();
+    ui.menuBestScore.textContent = score.toLocaleString();
+    ui.menuTotalStars.textContent = `${stars} / ${LEVELS.length * 3}`;
+    if (ui.menuPlayerName) {
+      ui.menuPlayerName.textContent = saveData.playerName || 'New Player';
+    }
   }
 
   function svgStars(count, cls = '') {
@@ -961,6 +1036,7 @@
     saveData.unlocked = Math.max(saveData.unlocked, Math.min(LEVELS.length, lv.id + 1));
     saveData.bestScores[lv.id] = Math.max(saveData.bestScores[lv.id] || 0, finalScore);
     saveData.stars[lv.id] = Math.max(saveData.stars[lv.id] || 0, stars);
+    upsertLeaderboard();
     persistSave();
     refreshMenuStats();
 
@@ -2435,6 +2511,30 @@
     ui.levelSelect.classList.remove('hidden');
   });
 
+  document.getElementById('btnLeaderboard').addEventListener('click', () => {
+    audio.unlock(); audio.click();
+    renderLeaderboard();
+    ui.leaderboardModal.classList.remove('hidden');
+  });
+
+  document.getElementById('btnEditName').addEventListener('click', () => {
+    audio.unlock(); audio.click();
+    openNameModal();
+  });
+
+  ui.nameForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const entered = ui.playerNameInput.value.trim();
+    if (!entered) return;
+    audio.unlock(); audio.click();
+    saveData.playerName = entered.slice(0, 18);
+    upsertLeaderboard();
+    persistSave();
+    refreshMenuStats();
+    ui.nameModal.classList.add('hidden');
+    showToast('🌱', `Welcome, ${saveData.playerName}!`, 'Your scores will appear on the Leaderboard.', 'good', 2.8);
+  });
+
   document.getElementById('btnHowTo').addEventListener('click', () => {
     audio.unlock(); audio.click();
     ui.howToModal.classList.remove('hidden');
@@ -2606,5 +2706,10 @@
     title: 'Growing Your Garden...',
     subtitle: 'Loading 5 levels, Coco & organic materials',
     duration: 1100,
+    onComplete: () => {
+      if (!saveData.playerName) {
+        openNameModal();
+      }
+    },
   });
 })();

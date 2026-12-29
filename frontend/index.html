@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="styles/style.css" />
 </head>
 <body>
   <!-- Reusable Glossy 2.5D Gaming SVG Icon Sprite -->
@@ -297,6 +297,11 @@
           <span class="banner-stat"><svg class="svg-ico sm"><use href="#ico-star"/></svg> Stars: <strong id="menuTotalStars">0 / 15</strong></span>
         </div>
 
+        <button class="player-tag-btn" id="btnEditName" title="Change Guardian Name">
+          <svg class="svg-ico sm"><use href="#ico-crown"/></svg>
+          <span>Guardian: <strong id="menuPlayerName">Player</strong></span>
+        </button>
+
         <div class="menu-actions">
           <button class="btn btn-primary btn-lg" id="btnPlay">
             <svg class="svg-ico sm"><use href="#ico-play"/></svg>
@@ -307,21 +312,25 @@
               <svg class="svg-ico sm"><use href="#ico-map"/></svg>
               <span>Levels (5)</span>
             </button>
-            <button class="btn btn-secondary" id="btnHowTo">
-              <svg class="svg-ico sm"><use href="#ico-book"/></svg>
-              <span>Guide</span>
+            <button class="btn btn-secondary" id="btnLeaderboard">
+              <svg class="svg-ico sm"><use href="#ico-trophy"/></svg>
+              <span>Leaderboard</span>
             </button>
           </div>
           <div class="menu-row">
+            <button class="btn btn-ghost" id="btnHowTo">
+              <svg class="svg-ico sm"><use href="#ico-book"/></svg>
+              <span>Guide</span>
+            </button>
             <button class="btn btn-ghost" id="btnSettings">
               <svg class="svg-ico sm"><use href="#ico-gear"/></svg>
               <span>Settings</span>
             </button>
-            <button class="btn btn-ghost" id="btnMuteMenu">
-              <svg class="svg-ico sm"><use href="#ico-sound"/></svg>
-              <span>Sound On</span>
-            </button>
           </div>
+          <button class="btn btn-ghost full-w" id="btnMuteMenu">
+            <svg class="svg-ico sm"><use href="#ico-sound"/></svg>
+            <span>Sound On</span>
+          </button>
         </div>
       </div>
     </section>
@@ -486,6 +495,43 @@
         </div>
       </div>
     </section>
+    <!-- NEW PLAYER NAME PROMPT MODAL -->
+    <section id="nameModal" class="overlay modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+      <div class="modal-card narrow-card center-card">
+        <div class="name-badge">
+          <svg class="trophy-svg"><use href="#ico-crown"/></svg>
+        </div>
+        <h2 id="nameModalTitle">Welcome, Guardian!</h2>
+        <p class="subtle-text">Enter your name to save scores &amp; climb the Compost Master Leaderboard.</p>
+        <form id="nameForm" class="name-form">
+          <input
+            type="text"
+            id="playerNameInput"
+            class="name-input"
+            maxlength="18"
+            placeholder="Your Guardian Name"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="btn btn-primary btn-lg full-w">
+            <svg class="svg-ico sm"><use href="#ico-leaf"/></svg>
+            <span>Enter Garden</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD MODAL -->
+    <section id="leaderboardModal" class="overlay modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card lb-card">
+        <div class="modal-header">
+          <h2 class="title-with-ico"><svg class="svg-ico"><use href="#ico-trophy"/></svg> Top Compost Guardians</h2>
+          <button class="close-btn" data-close="leaderboardModal" aria-label="Close"><svg class="svg-ico sm"><use href="#ico-close"/></svg></button>
+        </div>
+        <div class="lb-table" id="leaderboardList"></div>
+      </div>
+    </section>
+
     <!-- FULLSCREEN LOADING & LEVEL TRANSITION SCREEN -->
     <section id="loadingScreen" class="loading-screen" role="status" aria-live="polite">
       <!-- Ambient volumetric sun rays & floating botanical sparkles -->
@@ -546,6 +592,6 @@
 
   </div>
 
-  <script src="script.js"></script>
+  <script src="src/script.js"></script>
 </body>
 </html>
